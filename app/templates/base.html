@@ -1,0 +1,59 @@
+{% from '_macros.html' import messenger_links %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ meta_description or 'Коллекция сортовых пеларгоний: фотографии и описания сортов.' }}">
+  <meta name="theme-color" content="#f6f7f4">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ meta_description or 'Коллекция сортовых пеларгоний.' }}">
+  {% if og_image is defined and og_image %}
+  <meta property="og:image" content="{{ (request.url_root.rstrip('/') ~ og_image) if og_image.startswith('/') else og_image }}">
+  {% endif %}
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}" data-initial-version="{{ initial_version }}">
+  {% block header %}
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{{ url_for('public.catalog_page') }}" class="brand" aria-label="На главную">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><g fill="currentColor"><circle cx="20" cy="11" r="6"/><circle cx="28" cy="17" r="6"/><circle cx="25" cy="26" r="6"/><circle cx="15" cy="26" r="6"/><circle cx="12" cy="17" r="6"/></g><circle cx="20" cy="18.5" r="3.6" fill="#eef3ee"/></svg></span>
+        <span class="brand-name" data-site-name>{{ site_name }}</span>
+      </a>
+      <nav class="header-nav" aria-label="Основная навигация">
+        <a href="{{ url_for('public.catalog_page') }}" class="nav-link" data-nav-catalog>Каталог</a>
+        <a href="{{ url_for('public.my_list_page') }}" class="cart-link" data-cart-link aria-label="Мой список">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.2 10.4a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.3L20 8H6"/><circle cx="9" cy="19.5" r="1.2" fill="currentColor"/><circle cx="17" cy="19.5" r="1.2" fill="currentColor"/></svg>
+          <span class="cart-link-text">Мой список</span>
+          <span class="cart-count" data-cart-count>0</span>
+        </a>
+      </nav>
+      <div class="header-messengers">{{ messenger_links(site_settings) }}</div>
+    </div>
+  </header>
+  {% endblock %}
+
+  <main class="{% block main_class %}container main-content{% endblock %}">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block footer %}
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-name" data-site-name>{{ site_name }}</span>
+      {{ messenger_links(site_settings) }}
+    </div>
+  </footer>
+  {% endblock %}
+
+  <div class="toast-region" data-toast-region aria-live="polite" aria-atomic="true"></div>
+  <script src="{{ url_for('static', filename='js/common.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

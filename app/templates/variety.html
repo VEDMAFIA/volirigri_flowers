@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import photo_placeholder %}
+{% block body_class %}variety-page{% endblock %}
+{% block content %}
+<div class="back-row">
+  <a href="{{ url_for('public.catalog_page') }}" class="back-link" data-back-link><span aria-hidden="true">←</span> Назад в каталог</a>
+</div>
+
+<article class="variety-detail" data-variety-detail data-slug="{{ variety.slug }}">
+  <div class="gallery" data-gallery data-count="{{ variety.photos|length }}">
+    <div class="gallery-stage" data-gallery-stage>
+      {% if variety.photos %}
+      <img class="gallery-main-image" data-gallery-main src="{{ variety.photos[0].large }}" alt="{{ variety.name }} — фото 1" width="{{ variety.photos[0].width }}" height="{{ variety.photos[0].height }}" fetchpriority="high">
+      {% else %}
+      {{ photo_placeholder('detail-empty-photo') }}
+      {% endif %}
+      {% if not variety.in_stock %}<span class="stock-badge stock-badge-detail" data-stock-badge>Нет в наличии</span>{% endif %}
+      {% if variety.photos|length > 1 %}
+      <button type="button" class="gallery-arrow gallery-arrow-prev" data-gallery-prev aria-label="Предыдущее фото"><svg class="icon" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="gallery-arrow gallery-arrow-next" data-gallery-next aria-label="Следующее фото"><svg class="icon" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="gallery-counter" data-gallery-counter>1 / {{ variety.photos|length }}</span>
+      {% endif %}
+    </div>
+    {% if variety.photos|length > 1 %}
+    <div class="gallery-thumbs" data-gallery-thumbs aria-label="Фотографии сорта">
+      {% for photo in variety.photos %}
+      <button type="button" class="gallery-thumb{% if loop.first %} is-active{% endif %}" data-gallery-thumb="{{ loop.index0 }}" data-large="{{ photo.large }}" data-width="{{ photo.width }}" data-height="{{ photo.height }}" aria-label="Показать фото {{ loop.index }}" aria-current="{{ 'true' if loop.first else 'false' }}">
+        <img src="{{ photo.thumb }}" alt="" width="72" height="72" loading="lazy" decoding="async">
+      </button>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="variety-info">
+    <p class="eyebrow variety-number" data-variety-number{% if not variety.show_number %} hidden{% endif %}>{% if variety.show_number %}№ {{ variety.catalog_number }}{% endif %}</p>
+    <h1 data-variety-title>{{ variety.name }}</h1>
+    <p class="availability-note {% if not variety.in_stock %}is-out{% endif %}" data-availability-note>{{ 'Есть в наличии' if variety.in_stock else 'Сейчас нет в наличии' }}</p>
+    <button type="button" class="btn btn-primary btn-detail" data-add-button="{{ variety.id }}" data-label-add="Добавить в корзину" data-available="{{ '1' if variety.in_stock else '0' }}"{% if not variety.in_stock %} disabled{% endif %}>{% if not variety.in_stock %}Нет в наличии{% else %}Добавить в корзину{% endif %}</button>
+
+    <div class="description-block">
+      <h2>Описание сорта</h2>
+      <div class="prose" data-variety-description>
+        {% for p in variety.description|paragraphs %}<p>{{ p }}</p>{% endfor %}
+      </div>
+    </div>
+  </div>
+</article>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/variety.js') }}" defer></script>{% endblock %}

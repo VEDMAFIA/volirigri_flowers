@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import icon %}
+{% block body_class %}admin-page{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block main_class %}admin-main{% endblock %}
+{% block content %}
+<div class="admin-container" data-admin-app>
+  <section class="admin-login-card" data-login-view hidden aria-labelledby="login-title">
+    <div class="admin-login-mark">{{ icon('leaf') }}</div>
+    <p class="eyebrow">Панель владельца</p>
+    <h1 id="login-title">Вход в админ-панель</h1>
+    <p class="admin-muted">Управление сортами, фотографиями, наличием и контактами.</p>
+    <form data-login-form class="admin-form">
+      <label class="field-label">Логин
+        <input type="text" name="login" autocomplete="username" required maxlength="200">
+      </label>
+      <label class="field-label">Пароль
+        <input type="password" name="password" autocomplete="current-password" required maxlength="512">
+      </label>
+      <p class="form-error" data-login-error role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary admin-submit" data-login-submit>Войти</button>
+    </form>
+    <a href="/" class="admin-back-site">← Перейти на сайт</a>
+  </section>
+
+  <div data-panel-view hidden>
+    <header class="admin-topbar">
+      <div>
+        <p class="eyebrow">Панель владельца</p>
+        <strong class="admin-site-title" data-admin-site-name></strong>
+      </div>
+      <div class="admin-topbar-actions">
+        <a href="/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-small">Открыть сайт {{ icon('external') }}</a>
+        <button type="button" class="btn btn-ghost btn-small" data-logout>Выйти</button>
+      </div>
+    </header>
+
+    <nav class="admin-tabs" aria-label="Разделы админки">
+      <button type="button" class="admin-tab is-active" data-admin-tab="varieties">Сорта</button>
+      <button type="button" class="admin-tab" data-admin-tab="settings">Настройки</button>
+    </nav>
+
+    <div class="admin-inline-notice" data-admin-notice role="status" hidden></div>
+
+    <section data-section="varieties">
+      <div data-varieties-list-view>
+        <div class="admin-section-head">
+          <div>
+            <h1>Сорта</h1>
+            <p class="admin-muted">Наличие переключается одним кликом и сразу меняется на сайте. В каталоге посетитель может группировать сорта по названию или по номеру.</p>
+          </div>
+          <button type="button" class="btn btn-primary" data-new-variety>+ Добавить сорт</button>
+        </div>
+        <div class="admin-filter-row">
+          <input type="search" class="admin-input admin-search" data-admin-search placeholder="Найти по названию или номеру…" aria-label="Поиск сорта в админке">
+          <select class="admin-input admin-sort-select" data-admin-sort aria-label="Порядок списка в админке">
+            <option value="name">Сначала по названию</option>
+            <option value="number">Сначала по номеру</option>
+          </select>
+        </div>
+        <div class="admin-variety-list" data-admin-variety-list></div>
+      </div>
+
+      <div class="admin-editor" data-variety-editor hidden>
+        <div class="editor-head">
+          <button type="button" class="admin-back-btn" data-editor-back>← К списку сортов</button>
+          <span class="unsaved-label" data-unsaved-label hidden>Есть несохранённые изменения</span>
+        </div>
+        <h1 data-editor-title>Редактировать сорт</h1>
+        <form data-variety-form class="admin-form editor-form">
+          <label class="field-label">Название сорта
+            <input type="text" class="admin-input" name="name" required maxlength="200" placeholder="Например, ИВ-Любава">
+          </label>
+          <label class="field-label">Номер сорта
+            <input type="text" inputmode="text" class="admin-input" name="catalog_number" maxlength="30" placeholder="Например, 48 или 128, 315">
+            <span class="field-hint">Необязательно. По нему работают поиск и группировка «По номеру». Номер может совпадать у разных сортов из разных подборок.</span>
+          </label>
+          <label class="field-label">Описание
+            <textarea class="admin-input admin-textarea" name="description" rows="9" placeholder="Тип куста, рост и ветвление, характер цветения, окраска цветов…"></textarea>
+            <span class="field-hint">Обычный текст. Разделяйте абзацы пустой строкой — на сайте они выведутся отдельными абзацами.</span>
+          </label>
+          <label class="switch-label admin-stock-switch">
+            <input type="checkbox" class="switch-input" name="in_stock" checked>
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            <span>В наличии</span>
+          </label>
+          <div class="editor-save-row">
+            <button type="submit" class="btn btn-primary" data-save-variety>Сохранить сорт</button>
+            <span class="save-status" data-save-status aria-live="polite"></span>
+          </div>
+        </form>
+
+        <div class="photo-manager" data-photo-manager>
+          <div class="photo-manager-head">
+            <div>
+              <h2>Фотографии</h2>
+              <p class="admin-muted">Первое фото — обложка карточки. Нажмите «Сделать обложкой» или меняйте порядок стрелками. Фото сжимаются автоматически.</p>
+            </div>
+          </div>
+
+          <div data-existing-photos-wrap hidden>
+            <label class="upload-dropzone" data-upload-dropzone for="admin-photo-input">
+              <strong>Выбрать фото с телефона или компьютера</strong>
+              <span>Можно выбрать сразу несколько: JPG, PNG, WEBP, HEIC. До 15 фото за раз.</span>
+            </label>
+            <input type="file" id="admin-photo-input" accept="image/*,.heic,.heif" multiple data-photo-input hidden>
+            <div class="upload-progress-row" data-upload-progress-row hidden>
+              <progress data-upload-progress max="100" value="0"></progress>
+              <span data-upload-progress-text>Загрузка…</span>
+            </div>
+            <div class="admin-photo-grid" data-admin-photo-grid></div>
+          </div>
+          <p class="photo-before-save" data-photo-before-save>Нажмите «Сохранить сорт» — после этого здесь появится загрузка фотографий.</p>
+        </div>
+      </div>
+    </section>
+
+    <section data-section="settings" hidden>
+      <div class="admin-section-head">
+        <div>
+          <h1>Настройки</h1>
+          <p class="admin-muted">Название и ссылки появятся в шапке и подвале сайта сразу после сохранения.</p>
+        </div>
+      </div>
+      <form data-settings-form class="admin-form settings-card">
+        <label class="field-label">Название сайта
+          <input type="text" class="admin-input" name="site_name" required maxlength="100">
+        </label>
+        <label class="field-label">Telegram
+          <input type="text" inputmode="url" autocomplete="off" class="admin-input" name="telegram_url" required maxlength="300" placeholder="https://t.me/username">
+          <span class="field-hint">Можно вставить полную ссылку или просто ник, например @ivolga2807</span>
+        </label>
+        <label class="field-label">WhatsApp
+          <input type="text" inputmode="url" autocomplete="off" class="admin-input" name="whatsapp_url" required maxlength="300" placeholder="https://wa.me/79054751848">
+          <span class="field-hint">Можно вставить ссылку целиком или без https:// — например wa.me/79054751848</span>
+        </label>
+        <label class="field-label">Instagram
+          <input type="text" inputmode="url" autocomplete="off" class="admin-input" name="instagram_url" required maxlength="300" placeholder="https://www.instagram.com/volirigri_flovwers">
+          <span class="field-hint">Можно вставить полную ссылку или просто ник, например @volirigri_flovwers</span>
+        </label>
+        <label class="field-label">MAX
+          <input type="text" inputmode="url" autocomplete="off" class="admin-input" name="max_url" required maxlength="300" placeholder="https://max.ru/username">
+          <span class="field-hint">Пример: https://max.ru/username</span>
+        </label>
+        <div class="editor-save-row">
+          <button type="submit" class="btn btn-primary" data-save-settings>Сохранить настройки</button>
+          <span class="save-status" data-settings-status aria-live="polite"></span>
+        </div>
+      </form>
+
+      <form data-password-form class="admin-form settings-card password-card">
+        <h2>Смена пароля админки</h2>
+        <p class="admin-muted">Оставьте поля пустыми, если менять пароль не нужно. Новый пароль — минимум 10 символов.</p>
+        <label class="field-label">Текущий пароль
+          <input type="password" class="admin-input" name="current_password" autocomplete="current-password">
+        </label>
+        <label class="field-label">Новый пароль
+          <input type="password" class="admin-input" name="new_password" autocomplete="new-password" minlength="10">
+        </label>
+        <div class="editor-save-row">
+          <button type="submit" class="btn btn-secondary">Сменить пароль</button>
+          <span class="save-status" data-password-status aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}" defer></script>{% endblock %}

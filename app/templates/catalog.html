@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import card %}
+{% block body_class %}catalog-page{% endblock %}
+{% block content %}
+<section class="page-heading" aria-labelledby="catalog-title">
+  <p class="eyebrow">Коллекция сортов</p>
+  <h1 id="catalog-title">Пеларгонии</h1>
+  <p class="page-lead">Смотрите сорта, группируйте каталог по названию или номеру и сохраняйте понравившиеся в свой список.</p>
+</section>
+
+<div class="catalog-toolbar" role="search" aria-label="Поиск, фильтр и группировка каталога">
+  <label class="search-field" for="catalog-search">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <input type="search" id="catalog-search" placeholder="Поиск по названию или номеру" autocomplete="off">
+  </label>
+  <label class="switch-label" for="only-stock">
+    <input type="checkbox" id="only-stock" class="switch-input">
+    <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+    <span>Показать только в наличии</span>
+  </label>
+  <div class="group-switch">
+    <span class="group-switch-caption">Группировка</span>
+    <div class="segmented" role="group" aria-label="Группировка каталога">
+      <button type="button" data-group-mode="name" class="is-active" aria-pressed="true">По названию</button>
+      <button type="button" data-group-mode="number" aria-pressed="false">По номеру</button>
+    </div>
+  </div>
+</div>
+
+<div class="catalog-grid" data-catalog-grid aria-live="polite">
+  {% for group_label, members in initial_groups %}
+    {% if group_label %}<div class="catalog-group-heading"><h2>{{ group_label }}</h2></div>{% endif %}
+    {% for v in members %}{{ card(v) }}{% endfor %}
+  {% endfor %}
+</div>
+<div class="empty-state catalog-empty" data-catalog-empty hidden>
+  <p class="empty-title">Ничего не найдено</p>
+  <p>Попробуйте изменить запрос или отключить фильтр наличия.</p>
+  <button type="button" class="btn btn-secondary" data-reset-filters>Сбросить фильтры</button>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/catalog.js') }}" defer></script>{% endblock %}

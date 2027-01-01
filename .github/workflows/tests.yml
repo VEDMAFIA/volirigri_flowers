@@ -1,0 +1,26 @@
+name: Проверка кода сайта
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Забрать код и исходные фото
+        uses: actions/checkout@v4
+
+      - name: Установить Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Установить зависимости
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: Запустить серверные тесты
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python -m unittest discover -s tests -v

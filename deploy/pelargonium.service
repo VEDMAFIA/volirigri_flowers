@@ -1,0 +1,20 @@
+[Unit]
+Description=Каталог пеларгоний (Flask + Waitress)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/pelargonium
+EnvironmentFile=/opt/pelargonium/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/pelargonium/.venv/bin/python /opt/pelargonium/run.py
+Restart=always
+RestartSec=3
+TimeoutStopSec=15
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

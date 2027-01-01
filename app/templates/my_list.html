@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block body_class %}my-list-page{% endblock %}
+{% block content %}
+<section class="page-heading list-heading" aria-labelledby="my-list-title">
+  <p class="eyebrow">Личный список</p>
+  <h1 id="my-list-title">Мой список</h1>
+  <p class="page-lead">Список хранится в вашем браузере и не отправляется на сервер.</p>
+</section>
+
+<div data-my-list-root aria-live="polite">
+  <div class="my-list-loading">Загружаю ваш список…</div>
+</div>
+
+<template data-list-item-template>
+  <li class="list-row">
+    <a class="list-thumb-link" data-item-link href="#"><span class="list-thumb-box" data-item-thumb></span></a>
+    <div class="list-row-main">
+      <a class="list-row-title" data-item-title-link href="#"></a>
+      <span class="list-stock-note" data-item-note></span>
+    </div>
+    <button type="button" class="btn btn-ghost-danger" data-remove-item>Удалить</button>
+  </li>
+</template>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/my-list.js') }}" defer></script>{% endblock %}

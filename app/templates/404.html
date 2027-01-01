@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block body_class %}not-found-page{% endblock %}
+{% block content %}
+<div class="empty-state error-page">
+  <p class="eyebrow">Ошибка 404</p>
+  <h1>{{ message or 'Страница не найдена' }}</h1>
+  <p>Вернитесь в каталог — там собраны все актуальные сорта.</p>
+  <a href="{{ url_for('public.catalog_page') }}" class="btn btn-primary">Вернуться в каталог</a>
+</div>
+{% endblock %}

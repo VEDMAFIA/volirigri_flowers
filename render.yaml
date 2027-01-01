@@ -1,0 +1,37 @@
+# Blueprint для Render. ВАЖНО: постоянный диск доступен только на платном тарифе.
+# Без постоянного диска SQLite и новые фото исчезнут при следующем развёртывании из GitHub.
+services:
+  - type: web
+    name: volirigri-flowers
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python run.py
+    healthCheckPath: /api/public/version
+    disk:
+      name: volirigri-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: DATA_DIR
+        value: /var/data
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: SOURCE_PHOTOS_DIR
+        value: Фото цветов
+      - key: SEED_DEMO
+        value: "true"
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "true"
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: ADMIN_LOGIN
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true

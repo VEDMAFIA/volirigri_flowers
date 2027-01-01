@@ -1,0 +1,66 @@
+{% macro icon(name) -%}
+<svg class="icon icon-{{ name }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  {% if name == 'telegram' %}
+    <path fill="currentColor" stroke="none" d="M20.6 3.4c.3-.1.7.1.7.5l-2.7 13.1c-.1.5-.6.7-1 .4l-4-3-2 2c-.2.2-.4.3-.7.3l.3-4.2 7.7-7c.3-.3-.1-.5-.5-.2l-9.5 6-4.1-1.3c-.5-.2-.5-.8.1-1l15.7-5.6Z"/>
+  {% elif name == 'whatsapp' %}
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4.1A8 8 0 1 1 20 11.6Z"/>
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9 8.5c.4 2.5 2 4.2 4.8 5.1"/>
+  {% elif name == 'instagram' %}
+    <rect x="3.3" y="3.3" width="17.4" height="17.4" rx="4.8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/>
+  {% elif name == 'max' %}
+    <path fill="none" stroke="currentColor" stroke-width="1.7" d="M21 11.5a8.5 8.5 0 1 0-3.6 6.9L21 19.5V11.5Z"/>
+    <text x="11.2" y="13.6" text-anchor="middle" fill="currentColor" stroke="none" font-size="6.4" font-weight="700" font-family="Arial,sans-serif">MAX</text>
+  {% elif name == 'cart' %}
+    <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.2 10.4a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.3L20 8H6"/>
+    <circle cx="9" cy="19.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="17" cy="19.5" r="1.2" fill="currentColor" stroke="none"/>
+  {% elif name == 'search' %}
+    <circle cx="10.8" cy="10.8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  {% elif name == 'leaf' %}
+    <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M19.5 4.5C11 4 5.5 8 5.5 14.5c0 3 2.2 5 5.2 5 6.2 0 9.4-6.3 8.8-15Z"/><path d="M4 20.5c3.2-4.8 7-8 11.5-10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  {% elif name == 'arrow-left' %}
+    <path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  {% elif name == 'chevron-left' %}
+    <path d="m14.5 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  {% elif name == 'chevron-right' %}
+    <path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  {% elif name == 'check' %}
+    <path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  {% elif name == 'image' %}
+    <rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8.5" cy="9.5" r="1.5" fill="currentColor"/><path d="m4 18 5-5 3.5 3.5L16 13l4 5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  {% elif name == 'external' %}
+    <path d="M14 4h6v6M20 4l-9 9M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  {% endif %}
+</svg>
+{%- endmacro %}
+
+{% macro messenger_links(settings) -%}
+<div class="messenger-links">
+  <a href="{{ settings.telegram_url }}" data-messenger-link="telegram" hreflang="ru" target="_blank" rel="noopener noreferrer" class="messenger-link" aria-label="Telegram" title="Telegram">{{ icon('telegram') }}</a>
+  <a href="{{ settings.whatsapp_url }}" data-messenger-link="whatsapp" target="_blank" rel="noopener noreferrer" class="messenger-link" aria-label="WhatsApp" title="WhatsApp">{{ icon('whatsapp') }}</a>
+  <a href="{{ settings.instagram_url }}" data-messenger-link="instagram" target="_blank" rel="noopener noreferrer" class="messenger-link" aria-label="Instagram" title="Instagram">{{ icon('instagram') }}</a>
+  <a href="{{ settings.max_url }}" data-messenger-link="max" target="_blank" rel="noopener noreferrer" class="messenger-link" aria-label="MAX" title="MAX">{{ icon('max') }}</a>
+</div>
+{%- endmacro %}
+
+{% macro photo_placeholder(cls='') -%}
+<div class="{{ cls }} photo-placeholder" aria-hidden="true">{{ icon('image') }}</div>
+{%- endmacro %}
+
+{% macro card(v) -%}
+<article class="variety-card" data-variety-card="{{ v.id }}" data-in-stock="{{ '1' if v.in_stock else '0' }}">
+  <div class="card-media">
+    <a href="{{ v.url }}" class="card-photo-link" data-card-link>
+      {% if v.cover %}
+      <img src="{{ v.cover.card }}" srcset="{{ v.cover.card }} 720w, {{ v.cover.large }} 1600w" sizes="(max-width: 700px) 46vw, (max-width: 1100px) 30vw, 280px" width="{{ v.cover.width }}" height="{{ v.cover.height }}" loading="lazy" decoding="async" alt="{{ v.name }}">
+      {% else %}
+      {{ photo_placeholder('card-empty-photo') }}
+      {% endif %}
+    </a>
+    {% if not v.in_stock %}<span class="stock-badge" data-stock-badge>Нет в наличии</span>{% endif %}
+  </div>
+  <div class="card-body">
+    <h2 class="card-title">{% if v.show_number %}<span class="card-number">№ {{ v.catalog_number }}</span>{% endif %}<a href="{{ v.url }}" data-card-title>{{ v.name }}</a></h2>
+    <button type="button" class="btn btn-card" data-add-button="{{ v.id }}" data-label-add="В корзину" data-available="{{ '1' if v.in_stock else '0' }}"{% if not v.in_stock %} disabled{% endif %}>{% if not v.in_stock %}Нет в наличии{% else %}В корзину{% endif %}</button>
+  </div>
+</article>
+{%- endmacro %}
