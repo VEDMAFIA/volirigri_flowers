@@ -2,6 +2,7 @@
 import os
 import subprocess
 from pathlib import Path
+from urllib.parse import urljoin
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -86,11 +87,11 @@ def main():
         catalog_json = page.request.get(BASE + "data/catalog.json").json()
         named_v = next(v for v in catalog_json["varieties"] if v["slug"] == "anita-anita")
         code_v = next(v for v in catalog_json["varieties"] if not v["description"])
-        page.goto(named_v["url"], wait_until="domcontentloaded")
+        page.goto(urljoin(BASE, named_v["url"]), wait_until="domcontentloaded")
         page.wait_for_selector(".variety-detail")
         assert page.locator("[data-variety-description] p").count() == 4
         assert page.locator("[data-description-block]").is_visible()
-        page.goto(code_v["url"], wait_until="domcontentloaded")
+        page.goto(urljoin(BASE, code_v["url"]), wait_until="domcontentloaded")
         page.wait_for_selector(".variety-detail")
         assert page.locator("[data-description-block]").is_hidden(), "У номерного сорта блок описания виден"
         assert page.locator("[data-variety-description] p").count() == 0
