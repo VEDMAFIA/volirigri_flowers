@@ -1,0 +1,521 @@
+{
+  "6-2": {
+    "name": "(6)",
+    "mode": "no_description_code_only",
+    "sources": []
+  },
+  "10": {
+    "name": "10",
+    "mode": "no_description_code_only",
+    "sources": []
+  },
+  "156": {
+    "name": "156",
+    "mode": "no_description_code_only",
+    "sources": []
+  },
+  "158": {
+    "name": "158",
+    "mode": "no_description_code_only",
+    "sources": []
+  },
+  "16": {
+    "name": "16",
+    "mode": "no_description_code_only",
+    "sources": []
+  },
+  "17": {
+    "name": "17",
+    "mode": "no_description_code_only",
+    "sources": []
+  },
+  "18": {
+    "name": "18",
+    "mode": "no_description_code_only",
+    "sources": []
+  },
+  "19": {
+    "name": "19",
+    "mode": "no_description_code_only",
+    "sources": []
+  },
+  "20": {
+    "name": "20",
+    "mode": "no_description_code_only",
+    "sources": []
+  },
+  "5": {
+    "name": "5",
+    "mode": "no_description_code_only",
+    "sources": []
+  },
+  "55": {
+    "name": "55",
+    "mode": "no_description_code_only",
+    "sources": []
+  },
+  "6": {
+    "name": "6",
+    "mode": "no_description_code_only",
+    "sources": []
+  },
+  "61": {
+    "name": "61",
+    "mode": "no_description_code_only",
+    "sources": []
+  },
+  "70": {
+    "name": "70",
+    "mode": "no_description_code_only",
+    "sources": []
+  },
+  "8": {
+    "name": "8",
+    "mode": "no_description_code_only",
+    "sources": []
+  },
+  "8k": {
+    "name": "8к",
+    "mode": "no_description_code_only",
+    "sources": []
+  },
+  "9": {
+    "name": "9",
+    "mode": "no_description_code_only",
+    "sources": []
+  },
+  "92": {
+    "name": "92",
+    "mode": "no_description_code_only",
+    "sources": []
+  },
+  "9b": {
+    "name": "9б",
+    "mode": "no_description_code_only",
+    "sources": []
+  },
+  "9vs": {
+    "name": "9вс",
+    "mode": "no_description_code_only",
+    "sources": []
+  },
+  "andreas-rosebud": {
+    "name": "Andreas Rosebud",
+    "mode": "internet",
+    "sources": [
+      "https://stroy-podskazka.ru/pelargonii/sorta/andreas-rosebud/",
+      "https://www.senpolia.ru/andreas-rosebud-pestrolistnaya-zonalnaya/",
+      "https://pelargonii.ru/andreas-rosebud/"
+    ]
+  },
+  "anita-anita": {
+    "name": "Anita (Анита)",
+    "mode": "internet",
+    "sources": [
+      "https://pelargonii.ru/anita/",
+      "https://stroy-podskazka.ru/pelargoniya/sorta/anita/",
+      "https://ferma.expert/cvety/pelargoniya/anita-3/"
+    ]
+  },
+  "australian-pink-rosebud": {
+    "name": "Australian Pink Rosebud",
+    "mode": "internet",
+    "sources": [
+      "https://stroy-podskazka.ru/pelargonii/sorta/avstralian-pink-rozebud-australian-pink-rosebud-swanland-pink/",
+      "https://taka.by/products/pelargoniya-australian-pink-villa-ma-rozobutonnaya"
+    ]
+  },
+  "calliope-orange-kaliope-oranzhevaya": {
+    "name": "Calliope Orange (Калиопе оранжевая)",
+    "mode": "internet",
+    "sources": [
+      "https://palitra-pelargoni.ru/katalog/plyushhelistnye-i-ivi-gibridy/calliope-orange-kalliope-oranzh/",
+      "https://onprofi.ru/blog/articles/pelargoniya/"
+    ]
+  },
+  "denise-sutarve": {
+    "name": "Denise Sutarve",
+    "mode": "internet",
+    "sources": [
+      "https://stroy-podskazka.ru/pelargonii/sorta/deniz-sutarve-denise-sutarve/",
+      "https://pelargonii.ru/denise-sutarve/",
+      "https://pelargonia-lover.ru/products/denise"
+    ]
+  },
+  "distinction-distinkshn": {
+    "name": "Distinction (Дистинкшн)",
+    "mode": "internet",
+    "sources": [
+      "https://zavodflora.com/product/pelargoniya-zonalnaya-distinction-srez-1sht/",
+      "https://stroy-podskazka.ru/pelargonii/sorta/distinction/",
+      "https://www.pelargoniy.ru/shop/358/desc/distinction"
+    ]
+  },
+  "ess-pero-zhar-ptitsy": {
+    "name": "ESS Перо Жар-птицы",
+    "mode": "internet",
+    "sources": [
+      "https://palitra-pelargoni.ru/katalog/gibridy/ess-pero-zhar-pticy/",
+      "https://flowersdreamc.ru/pelargoniya-ess-pero-zhar-pticy-zonartik",
+      "http://aneleflora.ru/pelargonium/ESSPero.htm"
+    ]
+  },
+  "fischers-appleblossom": {
+    "name": "Fischers Appleblossom",
+    "mode": "internet",
+    "sources": [
+      "https://iridagarden.ru/products/pelargonium-fischers-appleblossom",
+      "https://stroy-podskazka.ru/pelargonii/sorta/fisher-apleblossom-fischers-appleblossom/"
+    ]
+  },
+  "garnet-rosebud-garnet-rozebud": {
+    "name": "Garnet Rosebud (Гарнет Розебуд)",
+    "mode": "internet",
+    "sources": [
+      "https://pelargonii.ru/garnet-rosebud/",
+      "https://www.florianas.narod.ru/Pelarg_Rosebud.htm",
+      "https://cashman80.narod.ru/catalog7.html"
+    ]
+  },
+  "hope-j-p-bartlett": {
+    "name": "Hope J.P. Bartlett",
+    "mode": "internet",
+    "sources": [
+      "https://moigerani.by/product/hope-j-p-bartlett/",
+      "https://stroy-podskazka.ru/pelargonii/sorta/houp-dzhi-pi-barlett-hope-j-p-bartlett/",
+      "https://frauflora.com/viewtopic.php?t=20060"
+    ]
+  },
+  "johanna-fr-n-s-ttraby": {
+    "name": "Johanna från Sättraby",
+    "mode": "internet",
+    "sources": [
+      "https://flowersdreamc.ru/pelargoniya-zonalnaya-johanna-fran-sattraby",
+      "https://vk.com/wall-194698881_280513",
+      "https://www.flowers-collection.info/catalogue.php?id=C0_14_13"
+    ]
+  },
+  "j-gershus-falej-dzhagershus-faley": {
+    "name": "Jägershus Falej (Джагершус Фалей)",
+    "mode": "internet",
+    "sources": [
+      "https://florami.ru/product/jagershus-falej/",
+      "https://pelargonii.ru/jagershus-falej/",
+      "https://grasslandsilk.ru/collections/all/products/jagershus-falej"
+    ]
+  },
+  "lake-leyk": {
+    "name": "Lake (Лейк)",
+    "mode": "internet",
+    "sources": [
+      "https://www.senpolia.ru/pelargoniya-lake-zonalnaya/",
+      "https://pelargonia-lover.ru/products/lake",
+      "http://minsk-pelargonium.blogspot.com/2013/06/lake.html"
+    ]
+  },
+  "midori-buke-midori-buke": {
+    "name": "Midori Buke (Мидори Буке)",
+    "mode": "internet",
+    "sources": [
+      "https://stroy-podskazka.ru/pelargonii/sorta/midori-buke-midori-buke/",
+      "https://grasslandsilk.ru/goods/Midori-Buke",
+      "https://flowersdreamc.ru/pelargoniya-midori-buke",
+      "https://vk.ru/wall485594901_412"
+    ]
+  },
+  "mr-wren-mister-vren": {
+    "name": "Mr. Wren (Мистер Врен)",
+    "mode": "internet",
+    "sources": [
+      "https://stroy-podskazka.ru/pelargonii/sorta/mr-wren/",
+      "https://www.pelargoniy.ru/shop/355/desc/mr-wren",
+      "https://vk.ru/wall-224737254_53424"
+    ]
+  },
+  "norrland-norland-krasnyy-sport": {
+    "name": "Norrland (Норланд красный спорт)",
+    "mode": "internet",
+    "sources": [
+      "https://lavkasadovoda.ru/products/pelargoniya-norrland",
+      "https://stroy-podskazka.ru/pelargonii/sorta/norland-red-sport/",
+      "https://svoisemena.ru/norrland-red"
+    ]
+  },
+  "norrland-norland-rozovyy": {
+    "name": "Norrland (Норланд розовый)",
+    "mode": "internet",
+    "sources": [
+      "https://cashman80.narod.ru/catalog7.html",
+      "https://pelargonii.ru/norrland/",
+      "https://vgorshke.ru/komnatnye/geran-pelargoniya/",
+      "https://tsvetok.by/product-category/pelargonium-flower/pelargonium-zonale/pelargonium-norrland/"
+    ]
+  },
+  "odensj-symfonia": {
+    "name": "Odensjö Symfonia",
+    "mode": "internet",
+    "sources": [
+      "https://pelargonii.ru/odensjo-symfonia/",
+      "https://stroy-podskazka.ru/pelargonii/sorta/odensio-simfoniya/",
+      "https://www.fialki.net/content/view/71/9/",
+      "https://frauflora.com/viewtopic.php?t=12009"
+    ]
+  },
+  "p-gibbosum": {
+    "name": "P. Gibbosum",
+    "mode": "internet",
+    "sources": [
+      "https://pelargonium-species.com/m/vidy-pelargonij/128-p-gibbosum.html"
+    ]
+  },
+  "pac-viva-madeleine": {
+    "name": "PAC Viva Madeleine",
+    "mode": "internet",
+    "sources": [
+      "https://pelargonii.ru/pac-viva-madeleine/",
+      "https://zavodflora.com/product/pelargoniya-zonalnaya-pac-viva-madeleine-01l/",
+      "https://www.senpolia.ru/pac-viva-madeleine-zonalnaya-krupnotsvetkovaya/"
+    ]
+  },
+  "pinto-premium-white-to-rose-f1": {
+    "name": "Pinto Premium White to Rose F1",
+    "mode": "internet",
+    "sources": [
+      "https://all-americaselections.org/product/geranium-pinto-premium-white-to-rose/",
+      "https://info.ballseed.com/PlantInfo?phid=028706337029697",
+      "https://www.treeland.ru/article/home/houseplants/Classification-of-geranium-and-pelargonium-from-seed"
+    ]
+  },
+  "princess-philippa": {
+    "name": "Princess Philippa",
+    "mode": "internet",
+    "sources": [
+      "https://pelargonii.ru/princess-philippa/",
+      "https://stroy-podskazka.ru/pelargonii/sorta/princessa-filippa/"
+    ]
+  },
+  "princess-sandra-prinsessan-sandra": {
+    "name": "Princess Sandra (Prinsessan Sandra)",
+    "mode": "internet",
+    "sources": [
+      "https://pelargonii.ru/princess-sandra/",
+      "https://stroy-podskazka.ru/pelargonii/sorta/princessa-sandra/"
+    ]
+  },
+  "red-rambler-red-rambler": {
+    "name": "Red Rambler (Ред Рамблер)",
+    "mode": "internet",
+    "sources": [
+      "https://stroy-podskazka.ru/pelargonii/sorta/red-rambler/",
+      "https://vplate.ru/pelargoniya/sort/red-rambler/",
+      "https://www.pelargoniy.ru/shop/163/desc/red-rambler-rehd-rambler",
+      "https://grasslandsilk.ru/goods/Red-Rambler"
+    ]
+  },
+  "rosebud-red-red-rozebud": {
+    "name": "Rosebud Red (Ред Розебуд)",
+    "mode": "internet",
+    "sources": [
+      "https://stroy-podskazka.ru/pelargonii/sorta/rozebud-red/",
+      "https://guslica.ru/pelargonija-rozebudnaja-rosebud-red",
+      "https://www.garshinka.ru/product/pelargoniya-rozebudnaya-rosebud-red"
+    ]
+  },
+  "rosebud-supreme": {
+    "name": "Rosebud Supreme",
+    "mode": "internet",
+    "sources": [
+      "https://ferma.expert/cvety/pelargoniya/rosebud-supreme/",
+      "https://stroy-podskazka.ru/pelargonii/sorta/rosebud-supreme/",
+      "https://frauflora.com/viewtopic.php?t=6426"
+    ]
+  },
+  "toscana-mrs-pollock": {
+    "name": "Toscana Mrs. Pollock",
+    "mode": "internet",
+    "sources": [
+      "https://zavodflora.com/product/pelargoniya-zonalnaya-toscana-mrs-pollock-01l/",
+      "https://stroy-podskazka.ru/pelargonii/sorta/mister-pollok/",
+      "https://growtool.ru/rasteniya/komnatnie/pelargonium-zonale-colors/"
+    ]
+  },
+  "white-butterfly-vayt-batterflyay": {
+    "name": "White Butterfly (Вайт Баттерфляй)",
+    "mode": "internet_matched_photo_variant",
+    "sources": [
+      "https://www.fialki.net/content/view/71/120/",
+      "https://www.delenka.ru/share/content/production_list.html"
+    ]
+  },
+  "belaya-mahrovaya-kak-nartsiss-essentuki": {
+    "name": "Белая махровая как нарцисс Ессентуки",
+    "mode": "label_and_own_photos_only",
+    "sources": []
+  },
+  "di-krasa-rossii": {
+    "name": "ДИ-Краса России",
+    "mode": "internet",
+    "sources": [
+      "https://palitra-pelargoni.ru/katalog/zonalnye/di-krasa-rossii/",
+      "https://stroy-podskazka.ru/pelargonii/sorta/di-krasa-rossii/",
+      "https://plodocvet.ru/product/pelargoniya-di-krasa-rossii/"
+    ]
+  },
+  "zvezda-podmoskovya": {
+    "name": "Звезда Подмосковья",
+    "mode": "internet_matched_photo_variant",
+    "sources": [
+      "https://vk.ru/wall-162723647_147776",
+      "https://m.vk.ru/id437432089"
+    ]
+  },
+  "iv-koroleva-birmy": {
+    "name": "ИВ-Королева Бирмы",
+    "mode": "internet",
+    "sources": [
+      "https://stroy-podskazka.ru/pelargonii/sorta/iv-koroleva-birmy/",
+      "https://www.senpolia.ru/iv-koroleva-birmy-novinka-2020-goda/",
+      "https://flowersdreamc.ru/pelargoniya-iv-koroleva-birmy-zonalnaya"
+    ]
+  },
+  "iv-mayya-plisetskaya": {
+    "name": "ИВ-Майя Плисецкая",
+    "mode": "internet",
+    "sources": [
+      "https://palitra-pelargoni.ru/katalog/gibridy/iv-majya-pliseckaya/",
+      "https://stroy-podskazka.ru/pelargonii/sorta/iv-majya-pliseckaya/",
+      "https://www.senpolia.ru/iv-mayya-plisetskaya/"
+    ]
+  },
+  "iv-russkoe-razdole": {
+    "name": "ИВ-Русское Раздолье",
+    "mode": "internet",
+    "sources": [
+      "https://stroy-podskazka.ru/pelargonii/sorta/iv-russkoe-razdole/",
+      "https://cvetochnyidvorik.com/iv--russkoe-razdole",
+      "https://sadbknleta.ru/product/%D0%B8%D0%B2-%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%BE%D0%B5-%D1%80%D0%B0%D0%B7%D0%B4%D0%BE%D0%BB%D1%8C%D0%B5/"
+    ]
+  },
+  "leona-galaktika": {
+    "name": "Леона Галактика",
+    "mode": "internet",
+    "sources": [
+      "https://stroy-podskazka.ru/pelargonii/sorta/leona-galaktika/",
+      "https://palitra-pelargoni.ru/katalog/zonartiki/leona-galaktika/"
+    ]
+  },
+  "lia-fiesta": {
+    "name": "ЛиА Фиеста",
+    "mode": "internet",
+    "sources": [
+      "https://stroy-podskazka.ru/pelargonii/sorta/lia-fiesta/",
+      "https://vk.ru/wall-195285542_521",
+      "https://dzen.ru/a/ao8lx2ni3D3wZPKw"
+    ]
+  },
+  "malta-prima-balerina": {
+    "name": "МальТа Прима Балерина",
+    "mode": "internet",
+    "sources": [
+      "https://palitra-pelargoni.ru/katalog/zonartiki/malta-prima-balerina/",
+      "https://pelargonia.kz/p131993183-pelargoniya-malta-prima.html",
+      "https://vk.ru/wall224235545_7470"
+    ]
+  },
+  "ta-marsel": {
+    "name": "ТА-Марсель",
+    "mode": "internet",
+    "sources": [
+      "https://palitra-pelargoni.ru/katalog/gibridy/ta-marsel/",
+      "https://stroy-podskazka.ru/pelargonii/sorta/ta-marsel/"
+    ]
+  },
+  "ta-emmanuel": {
+    "name": "ТА-Эммануэль",
+    "mode": "internet",
+    "sources": [
+      "https://flowersdreamc.ru/pelargoniya-ta-emmanuel",
+      "https://stroy-podskazka.ru/pelargonii/sorta/ta-emmanuel/"
+    ]
+  },
+  "uayto-rindi": {
+    "name": "Уайто Ринди",
+    "mode": "internet",
+    "sources": [
+      "https://palitra-pelargoni.ru/katalog/pestrolistnye/uaito-ringu-uajto-ringu/",
+      "https://flowersdreamc.ru/pelargoniya-uaito-ringu",
+      "https://stroy-podskazka.ru/pelargonii/sorta/uaito-ringu-uajt-ringu-uaito-ringu/"
+    ]
+  },
+  "shyolk-nebes": {
+    "name": "Шёлк Небес",
+    "mode": "internet",
+    "sources": [
+      "https://stroy-podskazka.ru/pelargonii/sorta/shelk-nebesa/",
+      "https://pelargonii.ru/sorta-serii-shelk-i-shelest/",
+      "https://florafanclub.ru/2025/08/26/shyolk-nebesa-pelargoniya-pokoryayushhaya-serdcza/"
+    ]
+  },
+  "yu-anna-karenina": {
+    "name": "Ю-Анна Каренина",
+    "mode": "internet",
+    "sources": [
+      "https://stroy-podskazka.ru/pelargonii/sorta/yu-anna-karenina/",
+      "https://www.senpolia.ru/yu-anna-karenina-nekrupnyy-cherenok/",
+      "https://www.pelargoniy.ru/shop/202/desc/ju-anna-karenina"
+    ]
+  },
+  "yu-bella": {
+    "name": "Ю-Белла",
+    "mode": "internet",
+    "sources": [
+      "https://www.avito.ru/all/rasteniya/category-pelargoniya-yu-bela",
+      "https://www.instagram.com/reel/DCUfFdAiR0P/",
+      "https://pelargonia.kz/p135038103-pelargoniya-bella-ukorenennyj.html",
+      "https://www.instagram.com/p/Debjrb2DPPX/"
+    ]
+  },
+  "yu-tsarskaya-nevesta": {
+    "name": "Ю-Царская Невеста",
+    "mode": "internet",
+    "sources": [
+      "https://palitra-pelargoni.ru/katalog/rozocvetkovye/yu-carskaya-nevesta/",
+      "https://stroy-podskazka.ru/pelargonii/sorta/yu-carskaya-nevesta/",
+      "https://flowersdreamc.ru/pelargoniya-yu-carskaya-nevesta"
+    ]
+  },
+  "yuf-danaya": {
+    "name": "ЮВ-Даная",
+    "mode": "internet",
+    "sources": [
+      "https://florami.ru/product/%D1%8E%D0%B2-%D0%B4%D0%B0%D0%BD%D0%B0%D1%8F/",
+      "https://stroy-podskazka.ru/pelargonii/sorta/yuv-danaya/",
+      "https://flowersdreamc.ru/pelargoniya-yuv-danaya"
+    ]
+  },
+  "yuv-feniks": {
+    "name": "ЮВ-Феникс",
+    "mode": "internet",
+    "sources": [
+      "https://palitra-pelargoni.ru/katalog/gibridy/yuv-feniks/",
+      "https://stroy-podskazka.ru/pelargonii/sorta/yuv-feniks/",
+      "https://flowersdreamc.ru/pelargoniya-yuv-feniks-zonartik"
+    ]
+  },
+  "yuv-elbrus": {
+    "name": "ЮВ-Эльбрус",
+    "mode": "internet",
+    "sources": [
+      "https://stroy-podskazka.ru/pelargonii/sorta/yuv-elbrus/",
+      "https://flowersdreamc.ru/pelargoniya-zonalnaya-yuv-elbrus"
+    ]
+  },
+  "yug-printsessa-greys": {
+    "name": "ЮГ-Принцесса Грейс",
+    "mode": "internet",
+    "sources": [
+      "https://zavodflora.com/product/pelargoniya-rozebudnaya-yug-printsessa-greys-01l-predzakaz/",
+      "https://stroy-podskazka.ru/pelargonii/sorta/yug-princessa-grejs/"
+    ]
+  }
+}

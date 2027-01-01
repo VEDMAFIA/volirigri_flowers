@@ -38,10 +38,11 @@
     <p class="availability-note {% if not variety.in_stock %}is-out{% endif %}" data-availability-note>{{ 'Есть в наличии' if variety.in_stock else 'Сейчас нет в наличии' }}</p>
     <button type="button" class="btn btn-primary btn-detail" data-add-button="{{ variety.id }}" data-label-add="Добавить в корзину" data-available="{{ '1' if variety.in_stock else '0' }}"{% if not variety.in_stock %} disabled{% endif %}>{% if not variety.in_stock %}Нет в наличии{% else %}Добавить в корзину{% endif %}</button>
 
-    <div class="description-block">
+    {% set desc_paragraphs = variety.description|paragraphs %}
+    <div class="description-block" data-description-block{% if not desc_paragraphs %} hidden{% endif %}>
       <h2>Описание сорта</h2>
       <div class="prose" data-variety-description>
-        {% for p in variety.description|paragraphs %}<p>{{ p }}</p>{% endfor %}
+        {% for p in desc_paragraphs %}<p>{{ p }}</p>{% endfor %}
       </div>
     </div>
   </div>

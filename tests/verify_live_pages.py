@@ -37,7 +37,7 @@ def main():
         assert page.title() == "Каталог сортов — volirigri_flowers", page.title()
         page.wait_for_timeout(1200)
         assert page.locator(".variety-card img").evaluate_all("imgs => imgs.slice(0,3).every(i => i.complete && i.naturalWidth > 0)")
-        assert page.locator("header [data-messenger-link='instagram']").get_attribute("href") == "https://www.instagram.com/volirigri_flovwers"
+        assert page.locator("header [data-messenger-link='instagram']").get_attribute("href") == "https://www.instagram.com/volirigri_flowers"
         assert page.locator("header [data-messenger-link='max']").get_attribute("href") == "https://max.ru/u/f9LHodD0cOJ0pltWjpQsnpIJ3C5Js5eu5yBKWy-vOmfiyMXvqL5_n6oMbPc"
 
         page.fill("#catalog-search", "№ 48")
@@ -82,9 +82,22 @@ def main():
         admin.locator("[data-st-login-submit]").click()
         admin.wait_for_selector("[data-st-panel]:not([hidden])", timeout=30000)
         expect(admin.locator(".admin-variety-row")).to_have_count(68)
+        # Проверяем описания на живом публичном сайте: у названного — 4 абзаца, у номерного — скрытый блок.
+        catalog_json = page.request.get(BASE + "data/catalog.json").json()
+        named_v = next(v for v in catalog_json["varieties"] if v["slug"] == "anita-anita")
+        code_v = next(v for v in catalog_json["varieties"] if not v["description"])
+        page.goto(named_v["url"], wait_until="domcontentloaded")
+        page.wait_for_selector(".variety-detail")
+        assert page.locator("[data-variety-description] p").count() == 4
+        assert page.locator("[data-description-block]").is_visible()
+        page.goto(code_v["url"], wait_until="domcontentloaded")
+        page.wait_for_selector(".variety-detail")
+        assert page.locator("[data-description-block]").is_hidden(), "У номерного сорта блок описания виден"
+        assert page.locator("[data-variety-description] p").count() == 0
+
         admin.locator('[data-st-tab="settings"]').click()
         assert admin.locator('[data-st-settings-form] [name="site_name"]').input_value() == "volirigri_flowers"
-        assert admin.locator('[data-st-settings-form] [name="instagram_url"]').input_value() == "https://www.instagram.com/volirigri_flovwers"
+        assert admin.locator('[data-st-settings-form] [name="instagram_url"]').input_value() == "https://www.instagram.com/volirigri_flowers"
 
         # Сохраним скриншоты во временную папку вне репозитория.
         shots = Path(os.environ.get("TEMP", "/tmp")) / "pages-verify-shots"

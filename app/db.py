@@ -40,7 +40,7 @@ DEFAULT_SETTINGS = {
     "site_name": "volirigri_flowers",
     "telegram_url": "https://t.me/ivolga2807",
     "whatsapp_url": "https://wa.me/79054751848",
-    "instagram_url": "https://www.instagram.com/volirigri_flovwers",
+    "instagram_url": "https://www.instagram.com/volirigri_flowers",
     "max_url": "https://max.ru/u/f9LHodD0cOJ0pltWjpQsnpIJ3C5Js5eu5yBKWy-vOmfiyMXvqL5_n6oMbPc",
     "content_version": "1",
     "admin_password_hash": "",

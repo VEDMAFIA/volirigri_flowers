@@ -118,7 +118,10 @@
 
     const desc = detail.querySelector('[data-variety-description]');
     desc.replaceChildren();
-    variety.description.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean).forEach((paragraph) => {
+    const parts = variety.description.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+    const descBlock = detail.querySelector('[data-description-block]');
+    if (descBlock) descBlock.hidden = parts.length === 0;
+    parts.forEach((paragraph) => {
       const p = document.createElement('p');
       p.textContent = paragraph;
       desc.appendChild(p);

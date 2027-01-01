@@ -45,8 +45,19 @@ class StaticSiteBuildTest(unittest.TestCase):
         self.assertNotIn('href="/static/', index)
         self.assertIn('href="https://www.instagram.com/', index)
 
+        catalog_data = json.loads((self.out / "data" / "catalog.json").read_text(encoding="utf-8"))
+        self.assertEqual(catalog_data["settings"]["instagram_url"], "https://www.instagram.com/volirigri_flowers")
+        self.assertEqual(sum(1 for v in catalog_data["varieties"] if not v["description"]), 20)
+        named_items = [v for v in catalog_data["varieties"] if v["description"]]
+        self.assertEqual(len(named_items), 48)
+        self.assertTrue(all(v["description"].count("\n\n") + 1 == 4 for v in named_items))
         sort_dirs = [p for p in (self.out / "sort").iterdir() if p.is_dir()]
         self.assertEqual(len(sort_dirs), 68)
+        hidden_blocks = sum(
+            "data-description-block hidden" in (p / "index.html").read_text(encoding="utf-8")
+            for p in sort_dirs
+        )
+        self.assertEqual(hidden_blocks, 20)
         sample = (sort_dirs[0] / "index.html").read_text(encoding="utf-8")
         self.assertIn('class="variety-detail"', sample)
         self.assertIn('<base href="/example-repo/">', sample)

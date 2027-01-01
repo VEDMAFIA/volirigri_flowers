@@ -93,7 +93,7 @@ class CatalogAppTestCase(unittest.TestCase):
         self.assertEqual(settings["site_name"], "volirigri_flowers")
         self.assertEqual(settings["telegram_url"], "https://t.me/ivolga2807")
         self.assertEqual(settings["whatsapp_url"], "https://wa.me/79054751848")
-        self.assertEqual(settings["instagram_url"], "https://www.instagram.com/volirigri_flovwers")
+        self.assertEqual(settings["instagram_url"], "https://www.instagram.com/volirigri_flowers")
         self.assertEqual(settings["max_url"], "https://max.ru/u/f9LHodD0cOJ0pltWjpQsnpIJ3C5Js5eu5yBKWy-vOmfiyMXvqL5_n6oMbPc")
         self.assertEqual(len(items), 68)
         self.assertEqual(sum(v["photo_count"] for v in items), 168)
@@ -112,7 +112,8 @@ class CatalogAppTestCase(unittest.TestCase):
         card_70 = next(v for v in items if v["name"] == "70")
         self.assertFalse(card_70["show_number"])
         detail_70 = client.get(card_70["url"]).get_data(as_text=True)
-        self.assertIn("Розебуда крупная", detail_70)
+        self.assertNotIn("Розебуда крупная", detail_70)
+        self.assertIn("data-description-block hidden", detail_70)
         out_item = next(v for v in items if not v["in_stock"])
         self.assertIn("Нет в наличии", client.get(out_item["url"]).get_data(as_text=True))
 
@@ -134,7 +135,7 @@ class CatalogAppTestCase(unittest.TestCase):
 
         html = client.get("/").get_data(as_text=True)
         self.assertEqual(html.count('data-messenger-link='), 8)
-        self.assertIn('href="https://www.instagram.com/volirigri_flovwers"', html)
+        self.assertIn('href="https://www.instagram.com/volirigri_flowers"', html)
         self.assertIn('data-variety-card=', html)
         self.assertEqual(html.count('data-variety-card='), 68)
         self.assertIn('catalog-group-heading', html)
@@ -301,17 +302,17 @@ class CatalogAppTestCase(unittest.TestCase):
 
         shorthand = self.client.put("/api/admin/settings", json={
             "site_name": "volirigri_flowers", "telegram_url": "@ivolga2807",
-            "whatsapp_url": "wa.me/79054751848", "instagram_url": "@volirigri_flovwers",
+            "whatsapp_url": "wa.me/79054751848", "instagram_url": "@volirigri_flowers",
             "max_url": "https://max.ru/u/f9LHodD0cOJ0pltWjpQsnpIJ3C5Js5eu5yBKWy-vOmfiyMXvqL5_n6oMbPc"
         }, headers=headers)
         self.assertEqual(shorthand.status_code, 200, shorthand.get_data(as_text=True))
         clean_s = shorthand.get_json()["settings"]
         self.assertEqual(clean_s["telegram_url"], "https://t.me/ivolga2807")
         self.assertEqual(clean_s["whatsapp_url"], "https://wa.me/79054751848")
-        self.assertEqual(clean_s["instagram_url"], "https://www.instagram.com/volirigri_flovwers")
+        self.assertEqual(clean_s["instagram_url"], "https://www.instagram.com/volirigri_flowers")
         self.assertEqual(clean_s["max_url"], "https://max.ru/u/f9LHodD0cOJ0pltWjpQsnpIJ3C5Js5eu5yBKWy-vOmfiyMXvqL5_n6oMbPc")
         home_html = self.client.get("/").get_data(as_text=True)
-        self.assertIn('href="https://www.instagram.com/volirigri_flovwers"', home_html)
+        self.assertIn('href="https://www.instagram.com/volirigri_flowers"', home_html)
         bad_inst = self.client.put("/api/admin/settings", json={"instagram_url": "javascript:alert(1)"}, headers=headers)
         self.assertEqual(bad_inst.status_code, 400)
 

@@ -134,7 +134,7 @@ def main():
             expect(page.locator("header [data-site-name]")).to_have_text("volirigri_flowers")
             assert page.locator("header [data-messenger-link='telegram']").get_attribute("href") == "https://t.me/ivolga2807"
             assert page.locator("header [data-messenger-link='whatsapp']").get_attribute("href") == "https://wa.me/79054751848"
-            assert page.locator("header [data-messenger-link='instagram']").get_attribute("href") == "https://www.instagram.com/volirigri_flovwers"
+            assert page.locator("header [data-messenger-link='instagram']").get_attribute("href") == "https://www.instagram.com/volirigri_flowers"
             assert page.locator("header [data-messenger-link='max']").get_attribute("href") == "https://max.ru/u/f9LHodD0cOJ0pltWjpQsnpIJ3C5Js5eu5yBKWy-vOmfiyMXvqL5_n6oMbPc"
             ok("Каталог: 68 сортов, группировки, поиск по №, фильтр, наличие и 4 нужные ссылки соцсетей + название volirigri_flowers")
 
