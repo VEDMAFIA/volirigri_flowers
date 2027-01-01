@@ -174,11 +174,7 @@
   syncGroupButtons();
   render();
 
-  fetch('/api/public/bootstrap', { cache: 'no-store' })
-    .then((r) => {
-      if (!r.ok) throw new Error('Ошибка загрузки каталога');
-      return r.json();
-    })
+  App.loadPublicData()
     .then(applyData)
     .catch(() => {
       const count = grid.querySelectorAll('[data-variety-card]').length;

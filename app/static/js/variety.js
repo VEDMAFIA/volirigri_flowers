@@ -135,6 +135,17 @@
   document.addEventListener('pelargonium:public-data', (event) => {
     const version = event.detail.version;
     if (!version || version <= lastVersion) return;
+    if (document.body.dataset.staticSite === '1') {
+      const found = (event.detail.varieties || []).find((item) => item.slug === slug);
+      App.setVersion(version);
+      if (found) {
+        applyVariety(found, version);
+      } else {
+        const rootHref = document.body.dataset.rootHref || '../../';
+        window.location.href = new URL('index.html', new URL(rootHref, window.location.href).href).href;
+      }
+      return;
+    }
     fetch(`/api/varieties/${encodeURIComponent(slug)}`, { cache: 'no-store' })
       .then((r) => {
         if (r.status === 404) {

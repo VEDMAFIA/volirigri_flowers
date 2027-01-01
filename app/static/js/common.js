@@ -2,6 +2,22 @@
   'use strict';
 
   const STORAGE_KEY = 'pelargonium_my_list_v1';
+  const isStatic = document.body?.dataset.staticSite === '1';
+
+  function staticRootUrl(relativePath) {
+    const rootHref = document.body.dataset.rootHref || './';
+    const rootUrl = new URL(rootHref, window.location.href).href;
+    return new URL(relativePath, rootUrl).href;
+  }
+
+  function loadPublicData() {
+    const url = isStatic ? staticRootUrl('data/catalog.json') : '/api/public/bootstrap';
+    return fetch(url, { cache: isStatic ? 'no-cache' : 'no-store', credentials: isStatic ? 'omit' : 'same-origin' })
+      .then((response) => {
+        if (!response.ok) throw new Error('Не удалось получить данные каталога');
+        return response.json();
+      });
+  }
   let lastVersion = Number(document.body?.dataset.initialVersion) || null;
   let refreshPromise = null;
   let toastTimer = null;
@@ -143,11 +159,7 @@
 
   function refreshPublicData() {
     if (refreshPromise) return refreshPromise;
-    refreshPromise = fetch('/api/public/bootstrap', { cache: 'no-store', credentials: 'same-origin' })
-      .then((response) => {
-        if (!response.ok) throw new Error('Не удалось получить данные каталога');
-        return response.json();
-      })
+    refreshPromise = loadPublicData()
       .then((data) => {
         lastVersion = data.version;
         const validIds = new Set((data.varieties || []).map((v) => v.id));
@@ -165,7 +177,8 @@
 
   function checkLiveVersion() {
     if (document.visibilityState !== 'visible') return;
-    fetch('/api/public/version', { cache: 'no-store', credentials: 'same-origin' })
+    const url = isStatic ? staticRootUrl('data/catalog.json') : '/api/public/version';
+    fetch(url, { cache: isStatic ? 'no-cache' : 'no-store', credentials: isStatic ? 'omit' : 'same-origin' })
       .then((r) => r.ok ? r.json() : null)
       .then((data) => {
         if (!data || !Number.isInteger(data.version)) return;
@@ -177,7 +190,7 @@
   }
 
   function connectLiveUpdates() {
-    setInterval(checkLiveVersion, 2000);
+    setInterval(checkLiveVersion, isStatic ? 15000 : 2000);
     document.addEventListener('visibilitychange', checkLiveVersion);
   }
 
@@ -186,7 +199,7 @@
     if (button && !button.disabled) {
       const id = Number(button.dataset.addButton);
       if (has(id)) {
-        window.location.href = '/my-list';
+        window.location.href = isStatic ? staticRootUrl('my-list/') : '/my-list';
         return;
       }
       add(id);
@@ -224,6 +237,7 @@
     updateAddButtons,
     updateCartCount,
     setVersion,
+    loadPublicData,
     refreshPublicData,
     notifyCartChanged() {
       updateCartCount();

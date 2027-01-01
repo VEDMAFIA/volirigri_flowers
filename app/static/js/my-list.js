@@ -143,8 +143,7 @@
   document.addEventListener('pelargonium:public-data', (event) => applyData(event.detail));
   document.addEventListener('cart:change', () => { if (loaded) render(); });
 
-  fetch('/api/public/bootstrap', { cache: 'no-store' })
-    .then((r) => r.json())
+  App.loadPublicData()
     .then(applyData)
     .catch(() => {
       root.innerHTML = '<div class="empty-state"><p class="empty-title">Не удалось загрузить сорта</p><p>Обновите страницу через минуту.</p></div>';

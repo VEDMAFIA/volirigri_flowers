@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import icon %}
+{% block body_class %}admin-page static-admin-page{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">{% endblock %}
+{% block header %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block main_class %}admin-main{% endblock %}
+{% block content %}
+<div class="admin-container" data-st-app data-repo="{{ github_repo }}">
+  <section class="admin-login-card" data-st-login hidden aria-labelledby="st-login-title">
+    <div class="admin-login-mark">{{ icon('leaf') }}</div>
+    <p class="eyebrow">Панель владельца · GitHub Pages</p>
+    <h1 id="st-login-title">Вход через GitHub</h1>
+    <p class="admin-muted">Этот сайт живёт на GitHub Pages, поэтому вместо пароля сайта он проверяет ваш личный токен GitHub (PAT). Токен не записан в код сайта и хранится только в вашем браузере.</p>
+
+    <details class="token-help">
+      <summary>Как получить токен один раз (1 минута)</summary>
+      <ol>
+        <li>Откройте страницу <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">создания Fine-grained токена GitHub</a> (понадобится войти в GitHub).</li>
+        <li>В <strong>Repository access</strong> выберите <strong>Only select repositories</strong> и укажите <code>{{ github_repo }}</code>.</li>
+        <li>В <strong>Permissions → Repository permissions</strong> найдите <strong>Contents</strong> и выберите <strong>Read and write</strong>. Остальные права не нужны.</li>
+        <li>Нажмите <strong>Generate token</strong> и скопируйте выданную строку — вставьте её ниже.</li>
+      </ol>
+      <p class="admin-muted">Для классического токена достаточно галочки <code>repo</code>. Никому не передавайте токен: с ним можно менять этот репозиторий.</p>
+    </details>
+
+    <form data-st-login-form class="admin-form st-login-form">
+      <label class="field-label">Персональный токен GitHub (PAT)
+        <input type="password" class="admin-input" name="token" autocomplete="off" required placeholder="github_pat_… или ghp_…">
+      </label>
+      <label class="switch-label st-remember">
+        <input type="checkbox" class="switch-input" name="remember" checked>
+        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+        <span>Запомнить токен только в этом браузере</span>
+      </label>
+      <p class="form-error" data-st-login-error role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary admin-submit" data-st-login-submit>Подключить и войти</button>
+    </form>
+    <a href="index.html" class="admin-back-site">← Перейти на сайт</a>
+  </section>
+
+  <div data-st-panel hidden>
+    <header class="admin-topbar">
+      <div>
+        <p class="eyebrow">Панель владельца · GitHub</p>
+        <strong class="admin-site-title" data-st-site-name></strong>
+      </div>
+      <div class="admin-topbar-actions">
+        <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-small">Открыть сайт {{ icon('external') }}</a>
+        <button type="button" class="btn btn-ghost btn-small" data-st-logout>Выйти / забыть токен</button>
+      </div>
+    </header>
+
+    <div class="publish-banner">
+      Сохранение записывает данные прямо в GitHub одним коммитом. Затем GitHub Actions сам пересобирает и публикует страницы сайта — обычно это занимает <strong>около 1–2 минут</strong>. Платный сервер не нужен.
+    </div>
+
+    <nav class="admin-tabs" aria-label="Разделы админки">
+      <button type="button" class="admin-tab is-active" data-st-tab="varieties">Сорта</button>
+      <button type="button" class="admin-tab" data-st-tab="settings">Настройки</button>
+    </nav>
+
+    <div class="admin-inline-notice" data-st-notice role="status" hidden></div>
+
+    <section data-st-section="varieties">
+      <div data-st-list-view>
+        <div class="admin-section-head">
+          <div>
+            <h1>Сорта</h1>
+            <p class="admin-muted">Наличие переключается одним кликом и записывается в GitHub сразу.</p>
+          </div>
+          <button type="button" class="btn btn-primary" data-st-new>+ Добавить сорт</button>
+        </div>
+        <div class="admin-filter-row">
+          <input type="search" class="admin-input admin-search" data-st-search placeholder="Найти по названию или номеру…" aria-label="Поиск сорта">
+          <select class="admin-input admin-sort-select" data-st-sort aria-label="Порядок списка">
+            <option value="name">Сначала по названию</option>
+            <option value="number">Сначала по номеру</option>
+          </select>
+        </div>
+        <div class="admin-variety-list" data-st-list></div>
+      </div>
+
+      <div class="admin-editor" data-st-editor hidden>
+        <div class="editor-head">
+          <button type="button" class="admin-back-btn" data-st-back>← К списку сортов</button>
+          <span class="unsaved-label" data-st-dirty hidden>Черновик не опубликован</span>
+        </div>
+        <h1 data-st-editor-title>Сорт</h1>
+        <form data-st-form class="admin-form editor-form">
+          <label class="field-label">Название сорта
+            <input type="text" class="admin-input" name="name" maxlength="200" placeholder="Например, ИВ-Любава">
+          </label>
+          <label class="field-label">Номер сорта
+            <input type="text" class="admin-input" name="catalog_number" maxlength="30" placeholder="Например, 48 или 128, 315">
+            <span class="field-hint">Если сортового названия нет — оставьте «Название» пустым, и заголовком станет просто этот номер.</span>
+          </label>
+          <label class="field-label">Описание
+            <textarea class="admin-input admin-textarea" name="description" rows="9"></textarea>
+            <span class="field-hint">Абзацы отделяйте пустой строкой.</span>
+          </label>
+          <label class="switch-label admin-stock-switch">
+            <input type="checkbox" class="switch-input" name="in_stock" checked>
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            <span>В наличии</span>
+          </label>
+          <div class="editor-save-row">
+            <button type="submit" class="btn btn-primary" data-st-save>Сохранить и опубликовать</button>
+            <button type="button" class="btn btn-secondary" data-st-cancel>Отменить правки</button>
+            <span class="save-status" data-st-save-status aria-live="polite"></span>
+          </div>
+          <div class="upload-progress-row" data-st-progress-row hidden>
+            <progress data-st-progress max="100" value="0"></progress>
+            <span data-st-progress-text>Сохранение…</span>
+          </div>
+        </form>
+
+        <div class="photo-manager">
+          <div class="photo-manager-head">
+            <div>
+              <h2>Фотографии</h2>
+              <p class="admin-muted">Первое фото — обложка. Изменения попадут на сайт одним коммитом после нажатия «Сохранить и опубликовать».</p>
+            </div>
+          </div>
+          <label class="upload-dropzone" data-st-dropzone for="st-photo-input">
+            <strong>Выбрать фото с телефона или компьютера</strong>
+            <span>Можно несколько сразу. Фото автоматически сжимаются перед отправкой в GitHub.</span>
+          </label>
+          <input type="file" id="st-photo-input" accept="image/*,.heic,.heif" multiple data-st-photo-input hidden>
+          <div class="admin-photo-grid st-photo-grid" data-st-photo-grid></div>
+        </div>
+      </div>
+    </section>
+
+    <section data-st-section="settings" hidden>
+      <div class="admin-section-head">
+        <div>
+          <h1>Настройки сайта и соцсетей</h1>
+          <p class="admin-muted">Можно вставлять полные ссылки или форматы @ник и wa.me/… — они нормализуются автоматически.</p>
+        </div>
+      </div>
+      <form data-st-settings-form class="admin-form settings-card">
+        <label class="field-label">Название сайта
+          <input type="text" class="admin-input" name="site_name" required maxlength="100">
+        </label>
+        <label class="field-label">Telegram
+          <input type="text" inputmode="url" class="admin-input" name="telegram_url" required maxlength="300">
+        </label>
+        <label class="field-label">WhatsApp
+          <input type="text" inputmode="url" class="admin-input" name="whatsapp_url" required maxlength="300">
+        </label>
+        <label class="field-label">Instagram
+          <input type="text" inputmode="url" class="admin-input" name="instagram_url" required maxlength="300">
+        </label>
+        <label class="field-label">MAX
+          <input type="text" inputmode="url" class="admin-input" name="max_url" required maxlength="300">
+        </label>
+        <div class="editor-save-row">
+          <button type="submit" class="btn btn-primary" data-st-save-settings>Сохранить и опубликовать</button>
+          <span class="save-status" data-st-settings-status aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/admin-static.js') }}" defer></script>{% endblock %}

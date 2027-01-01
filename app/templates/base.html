@@ -4,6 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if static_mode|default(false) %}<base href="{{ root_href }}">{% endif %}
   <title>{{ page_title }}</title>
   <meta name="description" content="{{ meta_description or 'Коллекция сортовых пеларгоний: фотографии и описания сортов.' }}">
   <meta name="theme-color" content="#f6f7f4">
@@ -18,7 +19,7 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   {% block extra_head %}{% endblock %}
 </head>
-<body class="{% block body_class %}{% endblock %}" data-initial-version="{{ initial_version }}">
+<body class="{% block body_class %}{% endblock %}" data-initial-version="{{ initial_version }}" data-static-site="{{ '1' if static_mode|default(false) else '0' }}" data-root-href="{{ root_href|default('') }}">
   {% block header %}
   <header class="site-header">
     <div class="container header-inner">
