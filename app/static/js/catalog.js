@@ -37,11 +37,14 @@
 
   function filtered() {
     const needle = search.trim().replace(/^№/, '').trim().toLocaleLowerCase('ru');
+    const compactNeedle = needle.replace(/\s+/g, '');
     return varieties.filter((v) => {
       if (onlyStock && !v.in_stock) return false;
       if (!needle) return true;
+      const num = (v.catalog_number || '').toLocaleLowerCase('ru');
       return v.name.toLocaleLowerCase('ru').includes(needle)
-        || (v.catalog_number || '').toLocaleLowerCase('ru').includes(needle);
+        || num.includes(needle)
+        || (compactNeedle && num.replace(/\s+/g, '').includes(compactNeedle));
     });
   }
 

@@ -33,7 +33,7 @@ def main():
 
         r = page.goto(BASE, wait_until="domcontentloaded")
         assert r.status == 200, r.status
-        expect(page.locator(".variety-card")).to_have_count(68)
+        expect(page.locator(".variety-card")).to_have_count(90)
         expect(page.locator("header [data-site-name]")).to_have_text("volirigri_flowers")
         assert page.title() == "Каталог сортов — volirigri_flowers", page.title()
         page.wait_for_timeout(1200)
@@ -71,7 +71,7 @@ def main():
         m = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
         mp = m.new_page()
         mp.goto(BASE, wait_until="domcontentloaded")
-        expect(mp.locator(".variety-card")).to_have_count(68)
+        expect(mp.locator(".variety-card")).to_have_count(90)
         mp.wait_for_timeout(700)
         cols = mp.locator("[data-catalog-grid]").evaluate("el => getComputedStyle(el).gridTemplateColumns.split(' ').length")
         assert cols == 2 and not mp.evaluate("document.documentElement.scrollWidth > window.innerWidth")
@@ -82,7 +82,7 @@ def main():
         admin.fill('[data-st-login-form] [name="token"]', token)
         admin.locator("[data-st-login-submit]").click()
         admin.wait_for_selector("[data-st-panel]:not([hidden])", timeout=30000)
-        expect(admin.locator(".admin-variety-row")).to_have_count(68)
+        expect(admin.locator(".admin-variety-row")).to_have_count(90)
         # Проверяем описания на живом публичном сайте: у названного — 4 абзаца, у номерного — скрытый блок.
         catalog_json = page.request.get(BASE + "data/catalog.json").json()
         named_v = next(v for v in catalog_json["varieties"] if v["slug"] == "anita-anita")

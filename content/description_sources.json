@@ -517,5 +517,63 @@
       "https://zavodflora.com/product/pelargoniya-rozebudnaya-yug-printsessa-greys-01l-predzakaz/",
       "https://stroy-podskazka.ru/pelargonii/sorta/yug-princessa-grejs/"
     ]
+  },
+  "plum-rambler": {
+    "name": "Plum Rambler (Плам Рамблер)",
+    "mode": "owner_provided_description",
+    "sources": []
+  },
+  "ungarisk-appleblossom": {
+    "name": "Ungarisk Appleblossom (Унгарик Эпплблоссом)",
+    "mode": "owner_provided_description",
+    "sources": []
+  },
+  "monseruds-rosen": {
+    "name": "Монсеруд Розен (Monseruds Rosen)",
+    "mode": "owner_provided_description",
+    "sources": []
+  },
+  "graingers-antique-rose": {
+    "name": "Grainger's Antique Rose (Античная роза)",
+    "mode": "owner_provided_description",
+    "sources": []
+  },
+  "odensjo-black-mamba": {
+    "name": "Odensjö Black Mamba (Оденсио Блэк Мамба)",
+    "mode": "owner_provided_description",
+    "sources": []
+  },
+  "survivor-idols-rosalinda": {
+    "name": "Survivor Idols Rosalinda (Розалинда)",
+    "mode": "internet_matched_label",
+    "sources": [
+      "https://zavodflora.com/product/pelargoniya-rozebudnaya-survivor-idols-rosalinda-srez-1sht/",
+      "https://florami.ru/product/survivor-idols-rosalinda-%D1%81%D1%80%D0%B5%D0%B7/"
+    ]
+  },
+  "ruby-rosebud": {
+    "name": "Ruby Rosebud",
+    "mode": "internet_matched_label",
+    "sources": [
+      "https://twinspelargonium.blogspot.com/2009/01/rosebud.html"
+    ]
+  },
+  "astrid-rosebud-astrid": {
+    "name": "Астрид (Astrid, Rosebud Astrid)",
+    "mode": "internet_matched_label",
+    "sources": [
+      "https://stroy-podskazka.ru/pelargonii/sorta/astrid/",
+      "https://ferma.expert/cvety/pelargoniya/astrid/"
+    ]
+  },
+  "sutarves-nada-k": {
+    "name": "Sutarves Nada K",
+    "mode": "label_and_photo_checked",
+    "sources": []
+  },
+  "sutarves-klara-san": {
+    "name": "Sutarves Klara San",
+    "mode": "label_and_photo_checked",
+    "sources": []
   }
 }

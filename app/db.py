@@ -181,11 +181,13 @@ def list_varieties(conn: sqlite3.Connection, *, q: str = "", only_in_stock: bool
     where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
     rows = conn.execute(f"SELECT * FROM varieties {where}", params).fetchall()
     needle = q.strip().lstrip("№").strip().casefold()
+    compact_needle = needle.replace(" ", "")
     if needle:
         rows = [
             r for r in rows
             if needle in r["name"].casefold()
             or needle in (r["catalog_number"] if "catalog_number" in r.keys() else "").casefold()
+            or (compact_needle and compact_needle in (r["catalog_number"] if "catalog_number" in r.keys() else "").replace(" ", "").casefold())
         ]
     rows.sort(key=lambda r: r["name"].casefold())
     result = [variety_to_dict(conn, r, with_photos=with_photos) for r in rows]

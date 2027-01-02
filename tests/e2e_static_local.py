@@ -66,7 +66,7 @@ def main():
 
             r = page.goto(f"http://127.0.0.1:{port}{subpath}/", wait_until="domcontentloaded")
             assert r.status == 200
-            expect(page.locator(".variety-card")).to_have_count(68)
+            expect(page.locator(".variety-card")).to_have_count(90)
             expect(page.locator("header [data-site-name]")).to_have_text("volirigri_flowers")
             page.wait_for_timeout(1000)
             loaded = page.locator(".variety-card img").evaluate_all("imgs => imgs.slice(0, 3).every(i => i.complete && i.naturalWidth > 0)")
@@ -126,7 +126,7 @@ def main():
                   return {login: (await u.json()).login, siteVarieties: site.varieties.length, refCreate: refR.status, refPatchStatus: patchR.status, refDeleteStatus: delR.status};
                 }""", {"token": token, "repo": "VEDMAFIA/volirigri_flowers"})
                 print("Браузерный GitHub CORS + Git Data:", api_test, flush=True)
-                assert api_test.get("siteVarieties") == 68 and api_test.get("refCreate") == 201
+                assert api_test.get("siteVarieties") == 90 and api_test.get("refCreate") == 201
                 assert api_test.get("refPatchStatus") == 200 and api_test.get("refDeleteStatus") == 200, api_test
 
             assert not api_calls, f"На статике были запросы к /api/: {api_calls}"

@@ -141,9 +141,10 @@ def build(output_dir: Path, base_url: str, repo_name: str) -> dict:
     all_media = [m for v in site["varieties"] for m in v.get("media", [])]
     images = build_images(all_media, media_dir, img_out, base_url)
 
-    for sub in ("css", "js"):
+    for sub in ("css", "js", "img"):
         shutil.copytree(BASE_DIR / "app" / "static" / sub, output_dir / "assets" / sub, dirs_exist_ok=True)
-    shutil.copy2(BASE_DIR / "app" / "static" / "favicon.svg", output_dir / "assets" / "favicon.svg")
+    for icon_name in ("favicon.png", "apple-touch-icon.png"):
+        shutil.copy2(BASE_DIR / "app" / "static" / icon_name, output_dir / "assets" / icon_name)
 
     json_varieties = sorted(
         [public_variety(v, images, base_path, full_photos=True) for v in site["varieties"]],
